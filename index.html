@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Cerisier | Artisan Cherry Sweets, Cupcakes & Dessert Lounge</title>
+    <meta name="description" content="Le Cerisier - A premier sweet bistro and bakery pairing exquisite wine red aesthetic with artisan cupcakes, gourmet cakes, cherry pastries, and sweet dessert wines.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Leaflet CSS for Location Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar-header" id="header">
+        <div class="nav-container">
+            <a href="#hero" class="brand-logo">
+                <svg class="cherry-logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 20C40 35 30 45 28 60C25 78 40 85 48 78C55 72 50 60 42 62" stroke="#722F37" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M50 20C60 32 70 42 74 58C78 75 62 84 55 77C48 71 54 60 62 61" stroke="#722F37" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M50 20C55 10 65 8 72 12" stroke="#4A7C59" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="32" cy="70" r="14" fill="#851828"/>
+                    <circle cx="30" cy="66" r="4" fill="#FDFBF7" opacity="0.6"/>
+                    <circle cx="66" cy="68" r="14" fill="#722F37"/>
+                    <circle cx="64" cy="64" r="4" fill="#FDFBF7" opacity="0.6"/>
+                    <path d="M60 12C68 10 75 16 70 22C64 24 58 18 60 12Z" fill="#4A7C59"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-name">Le Cerisier</span>
+                    <span class="brand-tagline">CHERRY SWEETS & WINE BISTRO</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#story" class="nav-link">Our Story</a>
+                <a href="#menu" class="nav-link">Sweets Menu</a>
+                <a href="#reservations" class="nav-link">Reservations</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#location" class="nav-link">Location</a>
+                <a href="#reservations" class="btn btn-primary nav-cta">Book a Table</a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg class="mini-cherry" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <circle cx="8" cy="17" r="5" fill="#D62839"/>
+                    <circle cx="17" cy="15" r="5" fill="#851828"/>
+                    <path d="M8 12C10 7 13 4 17 3M17 10C17 7 15 5 17 3" stroke="#4A7C59" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>100% ARTISAN SWEETS & CONFECTIONERY</span>
+            </div>
+            <h1 class="hero-title">Delight in Handcrafted Sweets & <span class="text-highlight">Wine Red</span> Ambiance</h1>
+            <p class="hero-description">Indulge your sweet tooth with our signature cherry cupcakes, decadent layer cakes, French tartlets, gourmet desserts, and dessert wine pairings.</p>
+            <div class="hero-actions">
+                <a href="#reservations" class="btn btn-primary btn-large">
+                    <i class="fa-solid fa-calendar-check"></i> Reserve a Table
+                </a>
+                <a href="#menu" class="btn btn-outline-white btn-large">
+                    <i class="fa-solid fa-cookie-bite"></i> Explore Sweets
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">4.9 <i class="fa-solid fa-star gold-star"></i></span>
+                    <span class="stat-label">350+ Sweet Reviews</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Artisan Cakes & Cupcakes</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">Fresh</span>
+                    <span class="stat-label">Baked Daily</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story & Decorative Concept -->
+    <section class="story-section" id="story">
+        <div class="section-container">
+            <div class="story-grid">
+                <div class="story-image-column">
+                    <div class="image-wrapper main-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Artisan Cakes and Sweets Display" class="story-img">
+                        <div class="cherry-floating-card">
+                            <i class="fa-solid fa-cake-candles cherry-card-icon"></i>
+                            <div>
+                                <h4>Cherry Sweet Haven</h4>
+                                <p>Cupcakes, Cakes & Dessert Wines</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-text-column">
+                    <div class="sub-heading">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <circle cx="9" cy="16" r="4" fill="#851828"/>
+                            <circle cx="17" cy="14" r="4" fill="#722F37"/>
+                            <path d="M9 12C11 7 14 5 18 3" stroke="#4A7C59" stroke-width="2"/>
+                        </svg>
+                        <span>SWEET CONFECTIONERY HERITAGE</span>
+                    </div>
+                    <h2 class="section-title">Where Every Bite is a Sweet Celebration of Cherry & Wine</h2>
+                    <p class="story-p">At <strong>Le Cerisier</strong>, we specialize exclusively in handcrafted sweets, gourmet cupcakes, signature cakes, French pastries, and sweet dessert wine pairings inside a warm, cozy wine red sanctuary.</p>
+                    <p class="story-p">Every creation features real orchard cherries, Belgian chocolate, and Madagascar vanilla, baked fresh daily by our master pastry chefs.</p>
+
+                    <div class="story-features">
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                            <div>
+                                <h3>Custom Birthday & Event Cakes</h3>
+                                <p>Hand-decorated cherry wine layer cakes and cupcake towers for special occasions.</p>
+                            </div>
+                        </div>
+                        <div class="feature-box">
+                            <div class="feature-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                            <div>
+                                <h3>Sweet Wine & Dessert Pairings</h3>
+                                <p>Dessert wines, Port reductions, and sweet cherry cream shakes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Food Categories Section (SWEET ONLY) -->
+    <section class="menu-section" id="menu">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <div class="sub-heading">
+                    <i class="fa-solid fa-cookie-bite"></i> SWEET DELICACIES
+                </div>
+                <h2 class="section-title">Our Gourmet Sweets & Bakery Menu</h2>
+                <p class="section-subtitle">Browse our 100% sweet collection featuring artisanal cupcakes, rich layer cakes, French cherry tartlets, plated desserts, and sweet dessert drinks.</p>
+            </div>
+
+            <!-- Menu Search & Filter Controls -->
+            <div class="menu-controls">
+                <div class="menu-search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="menuSearch" placeholder="Search sweets (e.g. Red Velvet Cupcake, Black Forest, Tartlet)...">
+                    <button class="clear-search-btn" id="clearSearch"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Category Tabs (SWEETS ONLY) -->
+                <div class="category-tabs" id="categoryTabs">
+                    <button class="category-btn active" data-category="all">
+                        <i class="fa-solid fa-border-all"></i> All Sweets
+                    </button>
+                    <button class="category-btn" data-category="cupcakes">
+                        <i class="fa-solid fa-cookie"></i> Cupcakes
+                    </button>
+                    <button class="category-btn" data-category="cakes">
+                        <i class="fa-solid fa-cake-candles"></i> Cakes & Gateaux
+                    </button>
+                    <button class="category-btn" data-category="pastries">
+                        <i class="fa-solid fa-stroopwafel"></i> Tarts & Pastries
+                    </button>
+                    <button class="category-btn" data-category="desserts">
+                        <i class="fa-solid fa-ice-cream"></i> Plated Desserts
+                    </button>
+                    <button class="category-btn" data-category="drinks">
+                        <i class="fa-solid fa-wine-glass"></i> Sweet Drinks & Wines
+                    </button>
+                </div>
+
+                <!-- Dietary Badges Filter -->
+                <div class="dietary-filter" id="dietaryFilter">
+                    <span class="dietary-label">Filter by Diet:</span>
+                    <button class="diet-btn active" data-diet="all">All</button>
+                    <button class="diet-btn" data-diet="vegan"><i class="fa-solid fa-seedling"></i> Vegan Sweets</button>
+                    <button class="diet-btn" data-diet="gluten-free"><i class="fa-solid fa-wheat-awn-circle-exclamation"></i> Gluten Free</button>
+                    <button class="diet-btn" data-diet="signature"><i class="fa-solid fa-star"></i> House Signature</button>
+                </div>
+            </div>
+
+            <!-- Menu Cards Container -->
+            <div class="menu-grid" id="menuGrid">
+                <!-- Dynamically populated via JavaScript -->
+            </div>
+
+            <div class="menu-empty-state hidden" id="menuEmptyState">
+                <i class="fa-solid fa-cookie empty-icon"></i>
+                <h3>No sweet items match your search</h3>
+                <p>Try searching for a different cake or cupcake name, or reset your filters.</p>
+                <button class="btn btn-outline" id="resetMenuFilters">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table Reservation Section -->
+    <section class="reservation-section" id="reservations">
+        <div class="section-container">
+            <div class="reservation-card-wrapper">
+                <div class="reservation-info-col">
+                    <div class="sub-heading white-subheading">
+                        <i class="fa-solid fa-wine-glass"></i> A SWEET EVENING OUT
+                    </div>
+                    <h2>Book Your Dessert Table at Le Cerisier</h2>
+                    <p>Reserve a cozy table for high tea, dessert & sweet wine pairing sessions, or celebratory cupcake parties.</p>
+
+                    <div class="reservation-perks">
+                        <div class="perk-item">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <div>
+                                <h4>Instant Confirmation</h4>
+                                <p>Receive immediate reservation confirmation with table reference code.</p>
+                            </div>
+                        </div>
+                        <div class="perk-item">
+                            <i class="fa-solid fa-chair"></i>
+                            <div>
+                                <h4>Seating Options</h4>
+                                <p>Choose between Main Dining, Romantic Cherry Terrace, or Private Wine Cellar.</p>
+                            </div>
+                        </div>
+                        <div class="perk-item">
+                            <i class="fa-solid fa-gift"></i>
+                            <div>
+                                <h4>Special Occasions</h4>
+                                <p>Complimentary cherry cupcake sparkler for birthdays and anniversaries.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-quick-box">
+                        <i class="fa-solid fa-headset"></i>
+                        <div>
+                            <span>Prefer Booking Over Phone?</span>
+                            <strong>+1 (555) 234-8899</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reservation-form-col">
+                    <form id="reservationForm" class="reservation-form" novalidate>
+                        <h3 class="form-title"><i class="fa-solid fa-calendar-days"></i> Reserve A Sweet Dining Table</h3>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="resName">Full Name *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="resName" required placeholder="e.g. Victoria Sterling">
+                                </div>
+                                <span class="error-msg" id="errResName">Please enter your full name.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resEmail">Email Address *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" id="resEmail" required placeholder="victoria@example.com">
+                                </div>
+                                <span class="error-msg" id="errResEmail">Please enter a valid email address.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resPhone">Phone Number *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="tel" id="resPhone" required placeholder="+1 (555) 000-0000">
+                                </div>
+                                <span class="error-msg" id="errResPhone">Please enter a valid phone number.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resGuests">Number of Guests *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-user-group"></i>
+                                    <select id="resGuests" required>
+                                        <option value="1">1 Person (Solo Treat)</option>
+                                        <option value="2" selected>2 Guests (Sweet Date)</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests (Standard Table)</option>
+                                        <option value="5">5 Guests</option>
+                                        <option value="6">6 Guests (Cupcake Party)</option>
+                                        <option value="8">8+ Large Celebration Group</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resDate">Reservation Date *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-calendar"></i>
+                                    <input type="date" id="resDate" required>
+                                </div>
+                                <span class="error-msg" id="errResDate">Please select a valid date.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="resTime">Preferred Time Slot *</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <select id="resTime" required>
+                                        <option value="12:00 PM">12:00 PM (Afternoon Tea)</option>
+                                        <option value="02:30 PM">02:30 PM (Dessert & Coffee)</option>
+                                        <option value="05:30 PM">05:30 PM (Sweet Evening)</option>
+                                        <option value="07:00 PM" selected>07:00 PM (Prime Dessert)</option>
+                                        <option value="08:30 PM">08:30 PM (Late Night Cake & Wine)</option>
+                                        <option value="10:00 PM">10:00 PM (Nightcap)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="resSeating">Preferred Seating Area</label>
+                                <div class="seating-options">
+                                    <label class="radio-card">
+                                        <input type="radio" name="resSeating" value="Main Sweet Lounge" checked>
+                                        <div class="radio-content">
+                                            <i class="fa-solid fa-cookie-bite"></i>
+                                            <span>Sweet Lounge</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="resSeating" value="Cherry Blossom Patio">
+                                        <div class="radio-content">
+                                            <i class="fa-solid fa-cloud-sun"></i>
+                                            <span>Cherry Patio</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="resSeating" value="Vintage Wine & Dessert Cellar">
+                                        <div class="radio-content">
+                                            <i class="fa-solid fa-wine-bottle"></i>
+                                            <span>Wine Cellar</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="resNotes">Special Cake Request / Birthday Notes (Optional)</label>
+                                <textarea id="resNotes" rows="3" placeholder="Birthday cake message, allergy notes, window seat request..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-large">
+                            <i class="fa-solid fa-paper-plane"></i> Confirm Table Reservation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <div class="sub-heading">
+                    <i class="fa-solid fa-heart"></i> GUEST REVIEWS
+                </div>
+                <h2 class="section-title">What Sweets Lovers Say About Us</h2>
+                <p class="section-subtitle">Read feedback from guests who indulged in our cherry cupcakes, artisan cakes, and dessert wine pairings.</p>
+            </div>
+
+            <!-- Rating Summary Card -->
+            <div class="rating-summary-card">
+                <div class="rating-big-box">
+                    <div class="big-rating-num" id="avgRatingScore">4.9</div>
+                    <div class="rating-stars" id="avgRatingStars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="rating-count-text">Based on <span id="totalReviewsCount">12</span> verified customer reviews</div>
+                </div>
+
+                <div class="rating-bars-box">
+                    <div class="rating-bar-row">
+                        <span>5 Stars</span>
+                        <div class="progress-bar"><div class="fill" style="width: 88%"></div></div>
+                        <span class="bar-count">88%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                        <span>4 Stars</span>
+                        <div class="progress-bar"><div class="fill" style="width: 12%"></div></div>
+                        <span class="bar-count">12%</span>
+                    </div>
+                    <div class="rating-bar-row">
+                        <span>3 Stars</span>
+                        <div class="progress-bar"><div class="fill" style="width: 0%"></div></div>
+                        <span class="bar-count">0%</span>
+                    </div>
+                </div>
+
+                <div class="rating-cta-box">
+                    <h4>Tasted our sweets?</h4>
+                    <p>Share your sweet experience with our pastry chefs.</p>
+                    <button class="btn btn-primary" id="openReviewModalBtn">
+                        <i class="fa-solid fa-pen-to-square"></i> Write a Review
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Filter Buttons -->
+            <div class="review-filters">
+                <button class="review-filter-btn active" data-rating="all">All Reviews</button>
+                <button class="review-filter-btn" data-rating="5">5 <i class="fa-solid fa-star gold-star"></i> Only</button>
+                <button class="review-filter-btn" data-rating="4">4 <i class="fa-solid fa-star gold-star"></i> Only</button>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Dynamically rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Map Section -->
+    <section class="location-section" id="location">
+        <div class="section-container">
+            <div class="section-header text-center">
+                <div class="sub-heading">
+                    <i class="fa-solid fa-location-dot"></i> VISIT OUR BAKERY & BISTRO
+                </div>
+                <h2 class="section-title">Location & Opening Hours</h2>
+                <p class="section-subtitle">Located in the heart of the luxury bistro district. Stop by for fresh cupcakes, cake slices, or dessert wine.</p>
+            </div>
+
+            <div class="location-grid">
+                <!-- Map Container -->
+                <div class="map-card-wrapper">
+                    <div id="restaurantMap" class="restaurant-map"></div>
+                    <div class="map-overlay-badge">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                        <span>Le Cerisier Sweet Bistro - 442 Cherry Blossom Ave</span>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="location-info-cards">
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fa-solid fa-map-pin"></i></div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>442 Cherry Blossom Ave, Wine & Confectionery District<br>New York, NY 10012, USA</p>
+                            <a href="https://maps.google.com" target="_blank" class="info-link"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h3>Opening Hours</h3>
+                            <ul class="hours-list">
+                                <li><span>Monday - Thursday:</span> <strong>11:30 AM - 10:00 PM</strong></li>
+                                <li><span>Friday - Saturday:</span> <strong>11:30 AM - 11:00 PM</strong></li>
+                                <li><span>Sunday Sweet Brunch:</span> <strong>10:00 AM - 09:00 PM</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon"><i class="fa-solid fa-square-phone"></i></div>
+                        <div>
+                            <h3>Contact & Custom Cake Orders</h3>
+                            <p><strong>Phone:</strong> +1 (555) 234-8899</p>
+                            <p><strong>Email:</strong> sweets@lecerisier-bistro.com</p>
+                            <p><strong>Takeout & Delivery:</strong> Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="section-container">
+                <div class="footer-grid">
+                    <div class="footer-col brand-col">
+                        <div class="footer-brand">
+                            <span class="brand-name">Le Cerisier</span>
+                            <span class="brand-tagline">CHERRY SWEETS & WINE BISTRO</span>
+                        </div>
+                        <p class="footer-desc">An elegant sweet destination pairing rich wine red ambiance with artisan cupcakes, gourmet cakes, pastries, and sweet wines.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Tripadvisor"><i class="fa-brands fa-tripadvisor"></i></a>
+                            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Quick Navigation</h4>
+                        <ul class="footer-links">
+                            <li><a href="#hero">Home Page</a></li>
+                            <li><a href="#story">Our Story & Theme</a></li>
+                            <li><a href="#menu">Sweets & Bakery Menu</a></li>
+                            <li><a href="#reservations">Book a Table</a></li>
+                            <li><a href="#reviews">Customer Reviews</a></li>
+                            <li><a href="#location">Interactive Map</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Sweet Categories</h4>
+                        <ul class="footer-links">
+                            <li><a href="#menu">Artisan Cherry Cupcakes</a></li>
+                            <li><a href="#menu">Custom Layer & Gateau Cakes</a></li>
+                            <li><a href="#menu">French Cherry Tartlets</a></li>
+                            <li><a href="#menu">Plated Desserts & Soufflés</a></li>
+                            <li><a href="#menu">Sweet Port & Dessert Wines</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col newsletter-col">
+                        <h4>Newsletter & Special Offers</h4>
+                        <p>Subscribe for free cupcake voucher on your birthday and announcements of new cake releases!</p>
+                        <form id="newsletterForm" class="newsletter-form">
+                            <div class="newsletter-input-group">
+                                <input type="email" id="newsEmail" placeholder="Enter your email..." required>
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                            <span class="news-feedback hidden" id="newsFeedback"></span>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="section-container">
+                <div class="footer-bottom-flex">
+                    <p>&copy; 2026 Le Cerisier - Cherry Sweets & Wine Bistro. All Rights Reserved.</p>
+                    <div class="footer-policy-links">
+                        <a href="#">Privacy Policy</a>
+                        <span>•</span>
+                        <a href="#">Terms of Service</a>
+                        <span>•</span>
+                        <a href="#">Health & Safety</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Floating Button -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Reservation Confirmation Modal -->
+    <div class="modal-backdrop hidden" id="reservationModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeResModal">&times;</button>
+            <div class="modal-header-icon success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="modal-title">Dessert Table Reserved!</h3>
+            <p class="modal-subtitle">We look forward to hosting you at Le Cerisier. A confirmation email has been sent to your address.</p>
+            
+            <div class="booking-summary-box" id="modalBookingSummary">
+                <!-- Javascript will inject booking summary here -->
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-primary btn-block" id="confirmResModalClose">Awesome, Got It!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Customer Review Modal -->
+    <div class="modal-backdrop hidden" id="reviewModal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="closeRevModal">&times;</button>
+            <h3 class="modal-title"><i class="fa-solid fa-pen-to-square"></i> Share Your Sweet Experience</h3>
+            <p class="modal-subtitle">Your feedback helps us maintain our high standard of artisan baking.</p>
+
+            <form id="addReviewForm" class="modal-form">
+                <div class="form-group">
+                    <label>Your Rating *</label>
+                    <div class="star-rating-picker" id="starRatingPicker">
+                        <i class="fa-solid fa-star star-pick active" data-value="1"></i>
+                        <i class="fa-solid fa-star star-pick active" data-value="2"></i>
+                        <i class="fa-solid fa-star star-pick active" data-value="3"></i>
+                        <i class="fa-solid fa-star star-pick active" data-value="4"></i>
+                        <i class="fa-solid fa-star star-pick active" data-value="5"></i>
+                        <span class="rating-picker-label" id="ratingPickerLabel">5 Stars (Exceptional)</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="revName">Your Name *</label>
+                    <input type="text" id="revName" required placeholder="e.g. Jonathan Vance">
+                </div>
+
+                <div class="form-group">
+                    <label for="revTitle">Review Headline *</label>
+                    <input type="text" id="revTitle" required placeholder="e.g. Heavenly Cherry Cupcakes & Black Forest Gateau!">
+                </div>
+
+                <div class="form-group">
+                    <label for="revComment">Detailed Comments *</label>
+                    <textarea id="revComment" rows="4" required placeholder="Tell us about the cupcakes, cakes, cherry decor, or sweet wine..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">
+                    <i class="fa-solid fa-check"></i> Post Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for Map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Custom JavaScript Script -->
+    <script src="script.js"></script>
+</body>
+</html>
